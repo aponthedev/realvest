@@ -1,0 +1,185 @@
+/* ======================  Latest-properties Section Start  ======================*/
+.latest-properties {
+
+
+    &__item {
+        display: block;
+        position: relative;
+        min-height: 520px;
+        overflow: hidden;
+        border-radius: 18px;
+        color: inherit;
+        text-decoration: none;
+        isolation: isolate;
+
+        &:hover {
+            color: inherit;
+        }
+
+
+
+        &:hover {
+            .latest-properties__thumb img {
+                transform: scale(1.08);
+            }
+
+            .latest-properties__content {
+                background-color: hsl(var(--black) / 0.72);
+            }
+
+            .latest-properties__hover {
+                max-height: 360px;
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+
+    &__thumb {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+    }
+
+    &__content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 28px;
+        background-color: hsl(var(--black) / 0.34);
+        transition: 0.35s;
+
+        @include sm-screen {
+            padding: 22px;
+        }
+    }
+
+    &__title {
+        margin-bottom: 0;
+        color: hsl(var(--white));
+        font-size: 25px;
+        font-weight: 800;
+        line-height: 1.25;
+    }
+
+    &__hover {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(16px);
+        transition: 0.4s;
+    }
+
+    &__location {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 13px 0 18px;
+        color: hsl(var(--white));
+        font-size: 14px;
+
+        i {
+            color: hsl(var(--base));
+        }
+    }
+
+    &__progress {
+        height: 8px;
+        overflow: hidden;
+        margin-bottom: 12px;
+        background-color: hsl(var(--white) / 0.18);
+        border-radius: 999px;
+
+        span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background-color: hsl(var(--base));
+            border-radius: inherit;
+        }
+    }
+
+    &__meta {
+        margin-bottom: 20px;
+        color: hsl(var(--white));
+        font-size: 14px;
+    }
+
+    &__info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+
+        @include xsm-screen {
+            grid-template-columns: 1fr;
+        }
+
+        div {
+            padding: 12px 10px;
+            background-color: hsl(var(--white) / 0.08);
+            border: 1px solid hsl(var(--white) / 0.1);
+            border-radius: 10px;
+        }
+
+        strong {
+
+            margin-bottom: 5px;
+            color: hsl(var(--white));
+            font-size: 13px;
+            font-weight: 800;
+
+        }
+
+        span {
+            color: hsl(var(--white));
+            font-size: 12px;
+            line-height: 1.35;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        h4 {
+            margin-bottom: 0;
+            color: hsl(var(--white));
+            font-size: 22px;
+            font-weight: 800;
+        }
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 92px;
+        min-height: 42px;
+        padding: 11px 18px;
+        color: hsl(var(--white));
+        background-color: hsl(var(--base));
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 800;
+
+        &:hover {
+            color: hsl(var(--base));
+            background-color: hsl(var(--white));
+        }
+    }
+}
+
+/* ======================  Latest-properties Section End  ======================*/

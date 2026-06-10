@@ -1,0 +1,124 @@
+/* ======================  Properties Section Start  ======================*/
+.properties {
+    position: relative;
+    z-index: 1;
+    background-color: hsl(var(--section-bg));
+
+    &__shape-top {
+        position: absolute;
+        top: -55px;
+        left: 50%;
+        z-index: 0;
+        color: hsl(var(--section-bg));
+        pointer-events: none;
+        transform: translateX(-50%);
+
+        svg {
+            width: min(100vw, 1319px);
+            height: auto;
+            display: block;
+            transform: rotate(180deg);
+            transform-origin: center;
+        }
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+    }
+
+
+    &__wrap {
+        position: sticky;
+        top: 100px;
+        z-index: 1;
+        background-color: hsl(var(--white));
+        padding: 10px;
+        border-radius: 12px;
+        padding-right: 24px;
+        margin-bottom: 24px;
+        border: 1px solid hsl(var(--base) / 0.2);
+
+
+        @include sm-screen {
+            position: static;
+        }
+
+        &:nth-child(2) {
+            top: 120px;
+        }
+
+        &:nth-child(3) {
+            top: 140px;
+        }
+
+        &:nth-child(4) {
+            top: 160px;
+        }
+
+        &:nth-child(5) {
+            top: 180px;
+        }
+    }
+
+    &__item {
+
+        &__thumb {
+            height: 400px;
+            overflow: hidden;
+            border-radius: 10px;
+
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &__title {
+            font-weight: 600;
+            font-size: 30px;
+        }
+
+        &__point {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            &__title {
+                color: hsl(var(--base));
+                font-weight: 500;
+            }
+        }
+
+        &__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        &__bar {
+            height: 10px;
+            width: 100%;
+            background-color: hsl(var(--base));
+            border-radius: 12px;
+            margin-bottom: 10px;
+
+        }
+
+        &__location {
+            margin-bottom: 16px;
+        }
+
+        &__bar-desc {
+            margin-bottom: 16px;
+        }
+
+        &__point {
+            margin-bottom: 24px;
+        }
+    }
+}
+
+/* ======================  Properties Section End  ======================*/

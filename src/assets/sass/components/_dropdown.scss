@@ -1,0 +1,195 @@
+/* ======================  Dropdown Section Start  ======================*/
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    color: hsl(var(--heading-color));
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid hsl(var(--border-color) / 0.7);
+    border-radius: 10px;
+    background-color: hsl(var(--white));
+    box-shadow: 0 8px 24px hsl(var(--black) / 0.04);
+    transition: 0.25s;
+
+    &:hover,
+    &:focus,
+    &[aria-expanded=true] {
+        color: hsl(var(--black));
+        border-color: hsl(var(--base) / 0.25);
+        box-shadow: 0 10px 28px hsl(var(--base) / 0.09);
+    }
+}
+
+.dropdown-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 0;
+    margin-top: -4px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    vertical-align: 0;
+    transition: 0.2s;
+}
+
+.dropdown-toggle[aria-expanded=true]::after {
+    transform: rotate(225deg);
+    margin-top: 2px;
+}
+
+.dropdown-menu {
+    top: 100% !important;
+    bottom: auto !important;
+    inset: 100% auto auto 0 !important;
+    min-width: 150px;
+    padding: 7px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: hsl(var(--heading-color));
+    background-color: hsl(var(--white));
+    border: 1px solid hsl(var(--border-color) / 0.45);
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 18px 45px hsl(var(--black) / 0.12);
+    transform-origin: top right;
+    animation: dropdownFade 0.18s ease;
+
+    &[data-popper-placement^=top] {
+        top: 100% !important;
+        bottom: auto !important;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        right: 18px;
+        width: 12px;
+        height: 12px;
+        background-color: hsl(var(--white));
+        border-left: 1px solid hsl(var(--border-color) / 0.45);
+        border-top: 1px solid hsl(var(--border-color) / 0.45);
+        transform: rotate(45deg);
+    }
+
+    li {
+        &:not(:last-child) {
+            margin-bottom: 2px;
+        }
+    }
+}
+
+.dropdown-item {
+    width: 100%;
+    padding: 10px 12px;
+    font-weight: 500;
+    color: hsl(var(--body-color));
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.25s;
+
+    &:hover,
+    &:focus {
+        color: hsl(var(--black));
+        background-color: hsl(var(--base) / 0.08);
+    }
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+    color: hsl(var(--white));
+    background-color: hsl(var(--base));
+}
+
+.dropdown-menu {
+    .language__item {
+        gap: 8px;
+
+        img {
+            width: 20px;
+            height: 20px;
+        }
+
+        p {
+            color: inherit;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        &:hover,
+        &:focus {
+            p {
+                color: hsl(var(--base));
+            }
+        }
+
+        &.active,
+        &:active {
+            p {
+                color: hsl(var(--white));
+            }
+        }
+    }
+}
+
+.dropdown {
+    .dropdown-toggle {
+
+        &:hover,
+        &:focus,
+        &[aria-expanded=true] {
+            .language__item {
+                p {
+                    color: inherit;
+                }
+            }
+        }
+    }
+}
+
+.dropdown-toggle {
+    .language__item {
+        gap: 7px;
+
+        img {
+            width: 20px;
+            height: 20px;
+        }
+
+        p {
+            color: inherit;
+            font-weight: 500;
+        }
+
+        &:hover {
+            p {
+                color: inherit;
+            }
+        }
+    }
+
+}
+
+@keyframes dropdownFade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ======================  Dropdown Section End  ======================*/

@@ -1,0 +1,284 @@
+/* ======================  Banner Section Start  ======================*/
+.banner-section {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    min-height: 100vh;
+    padding-top: 180px;
+    padding-bottom: 86px;
+    display: flex;
+    align-items: flex-end;
+    color: hsl(var(--white));
+
+    &__bottom {
+        margin-bottom: 40px;
+    }
+
+    @include lg-screen {
+        min-height: 850px;
+        padding-top: 160px;
+        padding-bottom: 74px;
+    }
+
+    @include md-screen {
+        min-height: 760px;
+        padding-top: 140px;
+    }
+
+    @include sm-screen {
+        min-height: 690px;
+        padding-top: 120px;
+        padding-bottom: 56px;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    &::before {
+        background: linear-gradient(180deg,
+                hsl(var(--black) / 0) 0%,
+                hsl(var(--black) / 0.12) 38%,
+                hsl(var(--black) / 0.66) 74%,
+                hsl(var(--black) / 0.96) 100%);
+    }
+
+
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        user-select: none;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.01);
+        }
+    }
+
+    &__content {
+        max-width: 740px;
+    }
+
+    &__subtitle {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 24px;
+        color: hsl(var(--white) / 0.92);
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+
+        @include sm-screen {
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+    }
+
+    &__title {
+        max-width: 700px;
+        margin-bottom: 26px;
+        color: hsl(var(--white));
+        font-size: 74px;
+        font-weight: 800;
+        line-height: 1.08;
+
+        span {
+            color: hsl(var(--base));
+        }
+
+        letter-spacing: 0;
+
+        @include xl-screen {
+            font-size: 58px;
+        }
+
+        @include lg-screen {
+            font-size: 52px;
+        }
+
+        @include sm-screen {
+            font-size: 42px;
+            line-height: 1.12;
+        }
+
+        @include xsm-screen {
+            font-size: 35px;
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+
+        @include sm-screen {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 18px;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        flex: 0 0 auto;
+    }
+
+    &__video {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        justify-content: flex-start;
+        width: 210px;
+        min-height: 58px;
+        padding: 3px 18px 3px 3px;
+        border-radius: 999px;
+        background-color: hsl(var(--white) / 0.12);
+        border: 1px solid hsl(var(--white) / 0.22);
+        box-shadow: 0 24px 70px hsl(var(--black) / 0.26);
+        backdrop-filter: blur(12px);
+        transition: .3s;
+
+        @include xsm-screen {
+            width: 100%;
+        }
+
+        &:hover {
+            transform: translateY(-3px);
+
+            .banner-section__play {
+                color: hsl(var(--black));
+                background-color: hsl(var(--base));
+            }
+        }
+    }
+
+    &__play {
+        position: relative;
+        z-index: 1;
+        flex: 0 0 52px;
+        width: 52px;
+        height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: hsl(var(--white));
+        background-color: hsl(var(--black) / 0.48);
+        transition: .3s;
+
+        @include xsm-screen {
+            width: 50px;
+            height: 50px;
+        }
+
+        i {
+            margin-left: 3px;
+            font-size: 17px;
+        }
+    }
+
+    &__video-text {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        color: hsl(var(--white));
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+    }
+
+    &__desc {
+
+        margin-bottom: 30px;
+        color: hsl(var(--white) / 0.9);
+        font-size: 18px;
+        line-height: 1.55;
+
+        @include sm-screen {
+            max-width: 100%;
+            font-size: 16px;
+        }
+    }
+
+    &__round-btn {
+        position: absolute;
+        right: 16%;
+        bottom: 90px;
+        width: 100px;
+        height: 100px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: hsl(var(--black));
+        background-color: hsl(var(--base));
+        font-size: 58px;
+        box-shadow: 0 24px 80px hsl(var(--black) / 0.22);
+        transition: .3s;
+
+        @include xl-screen {
+            right: 10%;
+        }
+
+        @include lg-screen {
+            width: 112px;
+            height: 112px;
+            right: 7%;
+            font-size: 50px;
+        }
+
+        @include md-screen {
+            display: none;
+        }
+
+        i {
+            transform: rotate(45deg);
+            transition: .3s;
+        }
+
+        &:hover {
+            color: hsl(var(--black));
+            transform: translateY(-6px) rotate(0deg) scale(1.02);
+
+            i {
+                transform: rotate(90deg);
+            }
+        }
+    }
+}
+
+.banner__button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 210px;
+    min-height: 58px;
+    padding: 0 22px !important;
+
+    i {
+        transform: rotate(45deg);
+    }
+
+    @include xsm-screen {
+        width: 100%;
+    }
+}
+
+
+/* ======================  Banner Section End  ======================*/
