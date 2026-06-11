@@ -40,11 +40,7 @@
     }
 
     &::before {
-        background: linear-gradient(180deg,
-                hsl(var(--black) / 0) 0%,
-                hsl(var(--black) / 0.12) 38%,
-                hsl(var(--black) / 0.66) 74%,
-                hsl(var(--black) / 0.96) 100%);
+        background-color: hsl(var(--black) / 0.6);
     }
 
 

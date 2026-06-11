@@ -1,14 +1,19 @@
 /* =========================== Accordion Css start ============================= */
 .accordion {
-  .accordion-item {
-    border: 1px solid hsl(var(--black) / 0.09);
-    background-color: transparent !important;
-    border-radius: 5px;
-    overflow: hidden;
+  counter-reset: accordion-item;
 
-    &:not(:last-child) {
-      margin-bottom: 10px;
-    }
+  .accordion-item {
+    counter-increment: accordion-item;
+    border: 0;
+    border-top: 0;
+    border-bottom: 1px solid hsl(var(--black) / 0.09);
+    border-left: 0;
+    border-right: 0;
+    background-color: transparent !important;
+    border-radius: 0;
+    overflow: visible;
+
+
   }
 
   .accordion-header {
@@ -16,8 +21,8 @@
   }
 
   .accordion-body {
-    padding: 20px;
-    background-color: hsl(var(--section-bg));
+    padding: 0 56px 24px 73px;
+    // background-color: hsl(var(--section-bg));
 
     .text {
       max-width: 60%;
@@ -29,22 +34,51 @@
   }
 
   &:first-of-type .accordion-button.collapsed {
-    border-radius: 5px;
+    border-radius: 0;
   }
 
   &:last-of-type .accordion-button.collapsed {
-    border-radius: 5px;
+    border-radius: 0;
   }
 
   .accordion-button {
-    background-color: hsl(var(--section-bg));
+    display: flex;
+    align-items: center;
+    gap: 16px;
     color: var(--heading-color);
-    font-size: 18px;
-    padding: 15px;
+    font-size: 20px;
+    padding: 19px;
+    padding-right: 48px;
+    font-weight: 600;
+    background-color: transparent;
 
     @include msm-screen {
       padding: 13px;
       padding-right: 30px;
+      gap: 10px;
+    }
+
+    &::before {
+      content: counter(accordion-item, decimal-leading-zero);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      color: hsl(var(--black));
+      background-color: hsl(var(--base));
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+
+      @include msm-screen {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
     }
 
     &::after {
@@ -56,13 +90,14 @@
     }
 
     &:not(.collapsed) {
-      color: hsl(var(--white));
-      background-color: hsl(var(--black)) !important;
+      color: hsl(var(--black));
+      font-weight: 600;
+      background-color: transparent !important;
       box-shadow: none;
 
       &::after {
         background-image: none;
-        color: hsl(var(--base));
+        color: hsl(var(--black));
       }
     }
 
@@ -71,19 +106,20 @@
       &::after {
         font-family: 'Line Awesome Free';
         font-weight: 900;
-        content: '\f068';
+        content: '\f106';
         display: inline-block;
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
         right: 15px;
         height: unset;
+        margin-left: 0;
       }
     }
 
     &[aria-expanded='false'] {
       &::after {
-        content: '\f067';
+        content: '\f107';
         color: hsl(var(--body-color));
       }
     }

@@ -20,7 +20,7 @@
   border-radius: 15px;
   position: relative;
   z-index: 1;
-  border: 1px solid hsl(var(--black) / 0.5);
+
   font-family: var(--body-font);
   display: inline-block !important;
   font-size: 16px;
@@ -39,6 +39,7 @@
   &:focus,
   &:focus-visible {
     box-shadow: none !important;
+    border: none !important;
   }
 
 
@@ -85,6 +86,15 @@
   @include btn-style(--danger);
   @include btn-style(--warning);
   @include btn-style(--info);
+
+  &.border-0,
+  &.border-0:hover,
+  &.border-0:focus,
+  &.border-0:focus-visible,
+  &.border-0:active {
+    border: 0 !important;
+    outline: 0 !important;
+  }
 
 
 }

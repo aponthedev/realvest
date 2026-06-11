@@ -54,12 +54,12 @@
     padding: 7px;
     margin-top: 10px;
     font-size: 14px;
-    color: hsl(var(--heading-color));
-    background-color: hsl(var(--white));
-    border: 1px solid hsl(var(--border-color) / 0.45);
+    color: hsl(var(--base));
+    background-color: hsl(var(--black));
+    border: 1px solid hsl(var(--base) / 0.25);
     border-radius: 12px;
     white-space: nowrap;
-    box-shadow: 0 18px 45px hsl(var(--black) / 0.12);
+    box-shadow: 0 18px 45px hsl(var(--black) / 0.24);
     transform-origin: top right;
     animation: dropdownFade 0.18s ease;
 
@@ -75,9 +75,9 @@
         right: 18px;
         width: 12px;
         height: 12px;
-        background-color: hsl(var(--white));
-        border-left: 1px solid hsl(var(--border-color) / 0.45);
-        border-top: 1px solid hsl(var(--border-color) / 0.45);
+        background-color: hsl(var(--black));
+        border-left: 1px solid hsl(var(--base) / 0.25);
+        border-top: 1px solid hsl(var(--base) / 0.25);
         transform: rotate(45deg);
     }
 
@@ -92,7 +92,7 @@
     width: 100%;
     padding: 10px 12px;
     font-weight: 500;
-    color: hsl(var(--body-color));
+    color: hsl(var(--base));
     white-space: nowrap;
     background-color: transparent;
     border: 0;
@@ -102,15 +102,15 @@
 
     &:hover,
     &:focus {
-        color: hsl(var(--black));
-        background-color: hsl(var(--base) / 0.08);
+        color: hsl(var(--base));
+        background-color: hsl(var(--base) / 0.14);
     }
 }
 
 .dropdown-item.active,
 .dropdown-item:active {
-    color: hsl(var(--white));
-    background-color: hsl(var(--base));
+    color: hsl(var(--black));
+    background-color: hsl(var(--base) / 0.9);
 }
 
 .dropdown-menu {
@@ -138,7 +138,7 @@
         &.active,
         &:active {
             p {
-                color: hsl(var(--white));
+                color: hsl(var(--black));
             }
         }
     }

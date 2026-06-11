@@ -1,4 +1,140 @@
-/* ======================  Working Process Section Start  ======================*/
+/* ======================  AI Capabilities Section Start  ======================*/
+.ai-capabilities {
+    position: relative;
+    overflow: hidden;
+
+    &__wrapper {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__stack {
+        display: flex;
+        flex-direction: column;
+        gap: 133px;
+        position: relative;
+
+        @include md-screen {
+            gap: 24px;
+        }
+
+        &--top {
+            @include md-screen {
+                margin-bottom: 24px;
+            }
+        }
+    }
+
+    &__card {
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__card-inner {
+        min-height: 240px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px;
+        border: 1px solid hsl(var(--black) / 0.05);
+        border-radius: 20px;
+        background-color: hsl(var(--black) / 0.02);
 
 
-/* ======================  Working Process Section End  ======================*/
+        @include md-screen {
+            min-height: 270px;
+        }
+
+        @include sm-screen {
+            min-height: 290px;
+        }
+    }
+
+    &__centerpiece {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+
+        @include sm-screen {
+            display: none;
+        }
+    }
+
+    &__connector-lines {
+        .ai-capabilities__line {
+            position: absolute;
+            top: 50%;
+            z-index: -1;
+            transform: translateY(-50%);
+
+            svg path {
+                stroke-dasharray: 6;
+                stroke-dashoffset: 350;
+                animation: ai-capabilities-line-dash 30s linear forwards infinite;
+            }
+
+            &--left {
+                left: -11px;
+            }
+
+            &--right {
+                right: -11px;
+            }
+        }
+    }
+
+    &__logo {
+        position: absolute;
+        left: 50%;
+        bottom: 50%;
+        transform: translate(-50%, 50%);
+
+        span {
+            width: 200px;
+            height: 200px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid hsl(var(--base-two) / 0.16);
+            border-radius: 33px;
+            background-color: hsl(var(--white));
+            padding: 10px;
+
+            img {
+                height: 100%;
+                width: 100%;
+                border-radius: 20px;
+            }
+        }
+    }
+}
+
+@keyframes ai-capabilities-line-dash {
+    from {
+        stroke-dashoffset: 350;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+
+.ai-capabilities__card__icon {
+    height: 70px;
+    width: 70px;
+    background-color: hsl(var(--base));
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: hsl(var(--black));
+
+    svg {
+        height: 50px;
+        width: 50px;
+    }
+}
+
+/* ======================  AI Capabilities Section End  ======================*/

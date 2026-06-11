@@ -26,7 +26,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: hsl(var(--base) / 0.1);
+            background-color: hsl(var(--black) / 0.03);
             color: hsl(var(--body-color));
             border-radius: 50%;
             transition: 0.3s;
@@ -34,7 +34,7 @@
 
             &:hover {
                 background-color: hsl(var(--base));
-                color: hsl(var(--white));
+                color: hsl(var(--black));
             }
         }
     }

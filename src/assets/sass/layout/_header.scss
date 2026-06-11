@@ -114,7 +114,7 @@
     &.fixed-header {
         position: fixed;
         top: 0px;
-        background-color: hsl(var(--white));
+        background-color: hsl(var(--black));
         border-bottom: 1px solid hsl(var(--border-color) / 0.2);
         box-shadow: var(--box-shadow);
         transition: 0.25s linear;

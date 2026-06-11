@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Title -->
+  <title>wStacks - Frontend Starter Pack</title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="assets/images/logo/favicon.png">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <!-- Font awesome -->
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <!-- line awesome -->
+  <link rel="stylesheet" href="assets/css/line-awesome.min.css">
+  <!-- Magnific Popup -->
+  <link rel="stylesheet" href="assets/css/magnific-popup.css">
+  <!-- Swiper -->
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="assets/css/select2.min.css">
+  <!-- Main css -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+  <!--==================== Preloader Start ====================-->
+<div class="preloader">
+    <div class="preloader__content">
+        <div class="preloader__icon">
+            <span class="preloader__ring"></span>
+            <span class="preloader__orbit"></span>
+            <img src="assets/images/logo/favicon.png" alt="Realvest">
+        </div>
+        <div class="preloader__progress">
+            <span></span>
+        </div>
+    </div>
+</div>
+<!--==================== Preloader End ====================-->
+
+
+
+  <!-- ==================== Scroll to Top Start ==================== -->
+  <a class="scroll-top"><i class="fas fa-angle-double-up"></i></a>
+  <!-- ==================== Scroll to Top End ==================== -->
+
+
+  <!--==========================  Overlay Start  ==========================-->
+  <div class="overlay"></div>
+  <!--==========================  Overlay End  ==========================-->
+<!--==========================  Offcanvas Section Start  ==========================-->
+<div class="offcanvas__area">
+    <div class="offcanvas__topbar">
+        <a href="index.html"><img src="assets/images/logo/logo-white.png" alt="logo"></a>
+        <span class="menu__close"><i class="las la-times"></i></span>
+    </div>
+    <div class="offcanvas__main">
+        <div class="offcanvas__widgets">
+            <div class="offcanvas__language">
+                <div class="dropdown">
+                    <div role="button" class="dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static"
+                        aria-expanded="false">
+                        <div class="language__item">
+                            <img src="assets/images/english.png" alt="image">
+                            <p>English</p>
+                        </div>
+                    </div>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <div class="language__item dropdown-item">
+                                <img src="assets/images/english.png" alt="image">
+                                <p>English</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="language__item dropdown-item">
+                                <img src="assets/images/bangla.png" alt="image">
+                                <p>Bangla</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="language__item dropdown-item">
+                                <img src="assets/images/hindi.png" alt="image">
+                                <p>Hindi</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="offcanvas__login">
+                <a href="#" class="btn btn--base">Sign in</a>
+
+            </div>
+        </div>
+        <div class="offcanvas__menu">
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Properties</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!--==========================  Offcanvas Section End  ==========================-->
+
+
+<!-- ==================== Header Start Here ==================== -->
+<header class="header__area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="header__main">
+                    <div class="header__logo">
+                        <a href="index.html"><img src="assets/images/logo/logo-white.png" alt="logo"></a>
+                    </div>
+                    <div class="header__menu">
+                        <ul>
+                            <li><a href="#" class="active">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="#">Properties</a></li>
+                            <li><a href="blog-page.html">Blog</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="header__widgets">
+                        <div class="dropdown">
+                            <div role="button" class="dropdown-toggle pill" data-bs-toggle="dropdown"
+                                data-bs-display="static" aria-expanded="false">
+                                <div class="language__item">
+                                    <img src="assets/images/english.png" alt="image">
+                                    <p>English</p>
+                                </div>
+                            </div>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <div class="language__item dropdown-item">
+                                        <img src="assets/images/english.png" alt="image">
+                                        <p>English</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="language__item dropdown-item">
+                                        <img src="assets/images/bangla.png" alt="image">
+                                        <p>Bangla</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="language__item dropdown-item">
+                                        <img src="assets/images/hindi.png" alt="image">
+                                        <p>Hindi</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="header__login">
+                            <a href="login.html" class="btn btn--base">Get A Quote <i
+                                    class="fa-solid fa-arrow-up"></i></a>
+                            <!-- <div class="dropdown">
+                                <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Account
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                                </ul>
+                            </div> -->
+                        </div>
+                    </div>
+                    <span class="menu__open"><i class="fa-solid fa-bars"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- ==================== Header End Here ==================== -->
+<main>
+
+    <!-- ==================== Breadcrumb Start Here ==================== -->
+<section class="breadcrumb">
+    <span class="breadcrumb__bg"><img src="assets/images/page-header-bg.jpg" alt="image"></span>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="breadcrumb__wrapper">
+                    <h2 class="breadcrumb__title">Contact</h2>
+                    <ul class="breadcrumb__list">
+                        <li class="breadcrumb__item"><a href="index.html" class="breadcrumb__link">Home</a></li>
+                        <li class="breadcrumb__item"><span class="breadcrumb__item-dot"></span></li>
+                        <li class="breadcrumb__item"><span class="breadcrumb__item-text">Contact</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== Breadcrumb End Here ==================== -->
+
+    <!--==========================  Contact Section Start  ==========================-->
+    <section class="contact-page py-120">
+        <div class="container">
+
+
+            <div class="contact-page__quick">
+                <div class="contact-card">
+                    <span class="contact-card__icon"><i class="fa-regular fa-envelope"></i></span>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">Email us</span>
+                        <a href="mailto:support@realvest.com">support@realvest.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-card__icon"><i class="fa-solid fa-phone-volume"></i></span>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">Call directly</span>
+                        <a href="tel:+18005550198">+1 800 555 0198</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-card__icon"><i class="fa-solid fa-location-dot"></i></span>
+                    <div class="contact-card__content">
+                        <span class="contact-card__label">Visit office</span>
+                        <p>44 Market Street, San Francisco, CA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-page__body">
+                <div class="contact-page__panel">
+                    <div class="contact-page__panel-header">
+                        <h3 class="contact-page__panel-title">Send us a message</h3>
+                        <p class="contact-page__panel-text">
+                            Fill out the form below and our team will get back to you as soon as possible.
+                        </p>
+                    </div>
+
+                    <form class="contact-form" action="#">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Your full name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="name@example.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" class="form-control" placeholder="+1 800 555 0198">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control" placeholder="How can we help?">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="6"
+                                    placeholder="Share your property goals, questions, or support needs..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="contact-form__footer">
+                                    <p class="contact-form__note">
+                                        By submitting this form, you agree to be contacted by our team regarding your
+                                        request.
+                                    </p>
+                                    <button type="submit" class="contact-form__button">
+                                        Send Message <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="contact-page__side">
+                    <div class="contact-page__meta">
+                        <div class="contact-page__meta-item">
+                            <strong>Business Hours</strong>
+                            <span>Mon - Fri, 9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="contact-page__meta-item">
+                            <strong>Priority Support</strong>
+                            <span>Available for active investors and partners</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-page__stats">
+                        <div>
+                            <strong>24h</strong>
+                            <span>Average reply</span>
+                        </div>
+                        <div>
+                            <strong>120+</strong>
+                            <span>Investor requests handled</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-map">
+                        <div class="contact-map__frame">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d17021.35612112439!2d-0.11089339000366367!3d51.51606324967559!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sbd!4v1761030147735!5m2!1sen!2sbd"
+                                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--==========================  Contact Section End  ==========================-->
+
+</main>
+<footer class="footer">
+    <div class="footer__video">
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/images/footer.mp4" type="video/mp4">
+        </video>
+    </div>
+
+
+    <div class="container">
+        <div class="footer__main">
+            <div class="footer__brand">
+                <a href="index.html" class="footer__logo">
+                    <img src="assets/images/logo/logo-white.png" alt="RealVest">
+                </a>
+                <p class="footer__about">
+                    RealVest helps investors discover property-backed opportunities with transparent funding goals,
+                    projected returns, and capital-back insights.
+                </p>
+
+                <div class="footer__social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="X Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer__links-wrap">
+                <div class="footer__column">
+                    <h3 class="footer__title">Quick Links</h3>
+                    <ul class="footer__list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About RealVest</a></li>
+                        <li><a href="#">Properties</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__column">
+                    <h3 class="footer__title">Our Services</h3>
+                    <ul class="footer__list">
+                        <li><a href="#">Vetted Properties</a></li>
+                        <li><a href="#">Portfolio Planning</a></li>
+                        <li><a href="#">Funding Insights</a></li>
+                        <li><a href="#">Capital-Back Deals</a></li>
+                        <li><a href="#">Investor Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__column footer__column--contact">
+                    <h3 class="footer__title">Get in Touch</h3>
+                    <div class="footer__contact-list">
+                        <div class="footer__contact-card">
+                            <span class="footer__contact-icon"><i class="fas fa-headset"></i></span>
+                            <div>
+                                <a href="tel:+18005550198">+1 800 555 0198</a>
+                                <a href="mailto:support@realvest.com">support@realvest.com</a>
+                            </div>
+                        </div>
+
+                        <div class="footer__contact-card">
+                            <span class="footer__contact-icon"><i class="fas fa-location-dot"></i></span>
+                            <p>44 Market Street, San Francisco, CA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__cta">
+            <div class="footer__cta-content">
+                <h2>Unlock exclusive insights and updates today</h2>
+            </div>
+
+            <form class="footer__newsletter" action="#">
+                <label class="sr-only" for="footerEmail">Email address</label>
+                <input type="email" id="footerEmail" placeholder="Enter your email" required>
+                <button type="submit" aria-label="Subscribe">
+                    <i class="fa-regular fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="footer__bottom">
+            <p>Copyright &copy; 2026 All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+<!-- Jquery js -->
+<script src="assets/js/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="assets/js/boostrap.bundle.min.js"></script>
+<!-- Magnific Popup Js -->
+<script src="assets/js/magnific-popup.min.js"></script>
+<!-- Scrollreveal Js -->
+<script src="assets/js/scrollreveal.min.js"></script>
+<!-- Swiper Js -->
+<script src="assets/js/swiper-bundle.min.js"></script>
+<!-- Odometer Js -->
+<script src="assets/js/odometer.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/select2.min.js"></script>
+
+<!-- main js -->
+<script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,5 +1,6 @@
 /* ======================  Latest-properties Section Start  ======================*/
 .latest-properties {
+    background-color: hsl(var(--section-bg));
 
 
     &__item {
@@ -169,14 +170,14 @@
         min-width: 92px;
         min-height: 42px;
         padding: 11px 18px;
-        color: hsl(var(--white));
+        color: hsl(var(--black));
         background-color: hsl(var(--base));
         border-radius: 8px;
         font-size: 15px;
         font-weight: 800;
 
         &:hover {
-            color: hsl(var(--base));
+            color: hsl(var(--black));
             background-color: hsl(var(--white));
         }
     }

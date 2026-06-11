@@ -144,26 +144,6 @@
   }
   // ========================= Featured Cities Swiper Js End =====================
 
-  // ========================= Testimonial Slider Js Start =====================
-  if ($('.testimonial__slider').length) {
-    new Swiper('.testimonial__slider', {
-      loop: true,
-      speed: 800,
-      spaceBetween: 24,
-      grabCursor: true,
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: '.testimonial__pagination',
-        clickable: true,
-      },
-    });
-  }
-  // ========================= Testimonial Slider Js End =====================
-
-
   // ========================= Select2 Js Start =====================
   if ($('.select2').length) {
     $('.select2').select2();
@@ -193,28 +173,65 @@
   }
   // ========================= Show Hide Password Js End ===================
 
-  // ========================= Working Process Animation Js Start ===================
-  const workingProcessGrids = document.querySelectorAll('.working-process__grid');
+  // ========================= Properties Sticky Blur Js Start ===================
+  const propertyStickyCards = Array.from(document.querySelectorAll('.properties__wrap'));
 
-  if (workingProcessGrids.length) {
-    if ('IntersectionObserver' in window) {
-      const workingProcessObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.28,
+  if (propertyStickyCards.length > 1) {
+    const updatePropertyStickyBlur = () => {
+      if (window.innerWidth < 768) {
+        propertyStickyCards.forEach(card => card.classList.remove('is-under'));
+        return;
+      }
+
+      propertyStickyCards.forEach((card, index) => {
+        const nextCard = propertyStickyCards[index + 1];
+
+        if (!nextCard) {
+          card.classList.remove('is-under');
+          return;
+        }
+
+        const cardTop = card.getBoundingClientRect().top;
+        const nextTop = nextCard.getBoundingClientRect().top;
+        card.classList.toggle('is-under', nextTop <= cardTop + 120);
       });
+    };
 
-      workingProcessGrids.forEach(grid => workingProcessObserver.observe(grid));
-    } else {
-      workingProcessGrids.forEach(grid => grid.classList.add('is-visible'));
-    }
+    window.addEventListener('scroll', updatePropertyStickyBlur, {
+      passive: true
+    });
+    window.addEventListener('resize', updatePropertyStickyBlur);
+    updatePropertyStickyBlur();
   }
-  // ========================= Working Process Animation Js End ===================
+  // ========================= Properties Sticky Blur Js End ===================
+
+  /* Client Testimonials Slider JS */
+  if ($('.client-testimonials__carousel').length) {
+    const clientTestimonialsSlider = new Swiper('.client-testimonials__carousel .swiper', {
+      slidesPerView: 1,
+      speed: 900,
+      spaceBetween: 0,
+      loop: true,
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true,
+      },
+      autoplay: {
+        delay: 4500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      navigation: {
+        nextEl: '.client-testimonials__nav-button--next',
+        prevEl: '.client-testimonials__nav-button--prev',
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 1,
+        },
+      }
+    });
+  }
 
 
   // ========================= Scroll Reveal Js Start ===================
@@ -232,12 +249,12 @@
     origin: 'bottom',
   })
 
-  sr.reveal('.banner-section__content, .about__content, .about__right', {
+  sr.reveal('.', {
     delay: 80,
     origin: 'bottom',
   })
 
-  sr.reveal('.working-process__heading', {
+  sr.reveal('', {
     delay: 120,
     interval: 120,
     origin: 'bottom',
