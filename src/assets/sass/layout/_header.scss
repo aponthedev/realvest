@@ -6,7 +6,7 @@
     width: 300px;
     height: 100%;
     padding: 20px;
-    background-color: hsl(var(--white));
+    background-color: hsl(var(--black));
     border-right: 1px solid hsl(var(--black) / 0.03);
     z-index: 15;
     transition: .4s;
@@ -79,12 +79,18 @@
 
         .offcanvas__menu ul {
             li {
+                &:last-child {
+                    a {
+                        border-bottom: 0;
+                    }
+                }
+
                 a {
                     display: block;
                     width: 100%;
                     font-size: 16px;
-                    color: hsl(var(--heading-color));
-                    border-bottom: 1px solid hsl(var(--black) / 0.06);
+                    color: hsl(var(--white));
+                    border-bottom: 1px solid hsl(var(--white) / 0.1);
                     padding: 12px 0;
                     transition: .3s;
 
@@ -130,7 +136,7 @@
 
         .menu__open {
             font-size: 24px;
-            color: hsl(var(--heading-color));
+            color: hsl(var(--base));
             cursor: pointer;
             transition: .3s;
             display: none;

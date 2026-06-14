@@ -1,6 +1,11 @@
 /* =========================== Accordion Css start ============================= */
 .accordion {
   counter-reset: accordion-item;
+  margin-right: 60px !important;
+
+  @include lg-screen {
+    margin-right: 0 !important;
+  }
 
   .accordion-item {
     counter-increment: accordion-item;
@@ -23,6 +28,10 @@
   .accordion-body {
     padding: 0 56px 24px 73px;
     // background-color: hsl(var(--section-bg));
+
+    @include msm-screen {
+      padding: 0 22px 24px 19px;
+    }
 
     .text {
       max-width: 60%;
@@ -56,6 +65,7 @@
       padding: 13px;
       padding-right: 30px;
       gap: 10px;
+      font-size: 16px;
     }
 
     &::before {

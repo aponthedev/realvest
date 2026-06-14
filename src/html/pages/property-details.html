@@ -1,0 +1,355 @@
+@@include('../partials/_template-top.html')
+@@include('../partials/_header.html')
+<main>
+  @@include('../partials/_breadcrumb.html', { "breadcrumbText": "Property
+  Details" })
+
+  <section class="property-details py-120">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-7 col-xxl-8">
+          <div class="property-details__heading">
+            <h1>Elite Horizon</h1>
+            <p><i class="fa-solid fa-location-dot"></i> Tokyo, Japan</p>
+          </div>
+
+          <div class="property-details__block property-details__gallery">
+            <div class="property-details__slider">
+              <button
+                class="property-details__arrow property-details__arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="fa-solid fa-angle-left"></i>
+              </button>
+              <img
+                id="property-main-image"
+                src="assets/images/home1.png"
+                alt="Elite Horizon property"
+              />
+              <button
+                class="property-details__arrow property-details__arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="fa-solid fa-angle-right"></i>
+              </button>
+            </div>
+            <div class="property-details__thumbs">
+              <button
+                class="is-active"
+                type="button"
+                data-image="assets/images/home1.png"
+              >
+                <img
+                  src="assets/images/home1.png"
+                  alt="Elite Horizon exterior"
+                />
+              </button>
+              <button type="button" data-image="assets/images/home2.png">
+                <img
+                  src="assets/images/home2.png"
+                  alt="Elite Horizon entrance"
+                />
+              </button>
+              <button type="button" data-image="assets/images/home3.png">
+                <img
+                  src="assets/images/home3.png"
+                  alt="Elite Horizon terrace"
+                />
+              </button>
+              <button type="button" data-image="assets/images/home4.png">
+                <img
+                  src="assets/images/home4.png"
+                  alt="Elite Horizon architecture"
+                />
+              </button>
+              <button type="button" data-image="assets/images/home5.png">
+                <img src="assets/images/home5.png" alt="Elite Horizon view" />
+              </button>
+              <button type="button" data-image="assets/images/home6.png">
+                <img src="assets/images/home6.png" alt="Elite Horizon lobby" />
+              </button>
+              <button type="button" data-image="assets/images/home7.png">
+                <img
+                  src="assets/images/home7.png"
+                  alt="Elite Horizon facilities"
+                />
+              </button>
+            </div>
+          </div>
+
+          <div class="property-details__block">
+            <div class="property-details__content-section">
+              <h2>Property Description</h2>
+              <div class="property-details__description">
+                <p>
+                  Welcome to Elite Horizon, a prestigious real estate investment
+                  opportunity nestled in the vibrant heart of Tokyo. Experience
+                  modern living at its finest with thoughtfully designed
+                  residences, spacious layouts, and remarkable city views.
+                </p>
+                <p>
+                  Elite Horizon combines refined architecture with
+                  resident-focused facilities. Landscaped gardens, a fully
+                  equipped fitness centre, private lounge spaces, and
+                  around-the-clock support create a comfortable and connected
+                  lifestyle.
+                </p>
+                <p>
+                  Its central location offers convenient access to Tokyo's
+                  leading business districts, dining destinations, cultural
+                  landmarks, and transport links, making the property attractive
+                  for both residents and long-term investors.
+                </p>
+              </div>
+            </div>
+            <div class="property-details__content-section">
+              <h2>Location</h2>
+              <div class="property-details__map">
+                <iframe
+                  title="Elite Horizon location"
+                  src="https://www.google.com/maps?q=Tokyo%2C%20Japan&z=11&output=embed"
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="property-details__block property-details__share">
+            <h2>Share now</h2>
+            <div class="property-details__socials">
+              <a href="#" aria-label="Share on Facebook"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" aria-label="Share on X"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" aria-label="Share on LinkedIn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" aria-label="Share on Instagram"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </div>
+            <div class="property-details__copy">
+              <input
+                id="property-share-link"
+                type="text"
+                value="property-details.html"
+                readonly
+              />
+              <button type="button" data-copy-target="#property-share-link">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 col-xxl-4">
+          <div class="property-details__sidebar">
+            <div class="property-details__price">
+              <h2>$25,000.00</h2>
+              <span>Per square feet amount</span>
+            </div>
+            <a
+              href="login.html"
+              class="btn btn--base btn--lg w-100 property-details__invest-btn"
+              >Invest Now</a
+            >
+
+            <div class="property-details__sidebar-block">
+              <p class="property-details__available">
+                Available: <strong>18 Square Feet</strong>
+              </p>
+              <div class="property-details__progress">
+                <span><i style="width: 68%"></i></span>
+                <small>12 Square Feet | $300,000.00 (68%)</small>
+              </div>
+              <ul class="property-details__info-list">
+                <li>
+                  <span
+                    ><i class="fa-solid fa-building-columns"></i> Investment
+                    Type</span
+                  ><strong>Installment</strong>
+                </li>
+                <li>
+                  <span><i class="fa-solid fa-chart-line"></i> Profit</span
+                  ><strong>10.2%</strong>
+                </li>
+                <li>
+                  <span><i class="fa-solid fa-percent"></i> Down Payment</span
+                  ><strong>20%</strong>
+                </li>
+                <li>
+                  <span
+                    ><i class="fa-solid fa-wallet"></i> Initial Invest
+                    Amount</span
+                  ><strong>$5,000.00</strong>
+                </li>
+                <li>
+                  <span
+                    ><i class="fa-solid fa-layer-group"></i> Total
+                    Installments</span
+                  ><strong>20</strong>
+                </li>
+                <li>
+                  <span
+                    ><i class="fa-regular fa-calendar"></i> Installment
+                    Schedule</span
+                  ><strong>Monthly</strong>
+                </li>
+                <li>
+                  <span
+                    ><i class="fa-solid fa-money-bill-transfer"></i> Profit
+                    Schedule</span
+                  ><strong>Yearly</strong>
+                </li>
+                <li>
+                  <span
+                    ><i class="fa-solid fa-rotate-left"></i> Capital Back</span
+                  ><strong>Yes</strong>
+                </li>
+              </ul>
+            </div>
+
+            <div class="property-details__sidebar-block">
+              <h3>Property Video</h3>
+              <div class="property-details__video">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  aria-label="Elite Horizon property preview"
+                >
+                  <source src="assets/images/footer.mp4" type="video/mp4" />
+                </video>
+                <a
+                  class="property-video-popup"
+                  href="https://www.youtube.com/watch?v=WDQ0cPwHYDA"
+                  aria-label="Play Elite Horizon property video"
+                >
+                  <i class="fa-solid fa-play"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="property-details__sidebar-block">
+              <div class="property-details__block-title">
+                <h3>Real Estate Investor</h3>
+                <div>
+                  <button
+                    class="property-details__investor-prev"
+                    type="button"
+                    aria-label="Previous investor"
+                  >
+                    <i class="fa-solid fa-angle-left"></i>
+                  </button>
+                  <button
+                    class="property-details__investor-next"
+                    type="button"
+                    aria-label="Next investor"
+                  >
+                    <i class="fa-solid fa-angle-right"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="property-details__investor-slider">
+                <div class="property-details__investor is-active">
+                  <img src="assets/images/user1.png" alt="Sophia Williams" />
+                  <div>
+                    <h4>Sophia Williams</h4>
+                    <span>Joined 2 years ago</span>
+                    <p>
+                      <i class="fa-regular fa-building"></i>
+                      5 Properties
+                    </p>
+                    <p>
+                      <i class="fa-solid fa-location-dot"></i>
+                      Tokyo, Japan
+                    </p>
+                  </div>
+                </div>
+                <div class="property-details__investor">
+                  <img src="assets/images/user2.png" alt="Daniel Carter" />
+                  <div>
+                    <h4>Daniel Carter</h4>
+                    <span>Joined 3 years ago</span>
+                    <p>
+                      <i class="fa-regular fa-building"></i>
+                      8 Properties
+                    </p>
+                    <p>
+                      <i class="fa-solid fa-location-dot"></i>
+                      London, England
+                    </p>
+                  </div>
+                </div>
+                <div class="property-details__investor">
+                  <img src="assets/images/user3.png" alt="Olivia Martin" />
+                  <div>
+                    <h4>Olivia Martin</h4>
+                    <span>Joined 1 year ago</span>
+                    <p>
+                      <i class="fa-regular fa-building"></i>
+                      4 Properties
+                    </p>
+                    <p>
+                      <i class="fa-solid fa-location-dot"></i>
+                      Dubai, UAE
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="property-details__sidebar-block">
+              <h3>Latest Properties</h3>
+              <div class="property-details__latest">
+                <a href="property-details.html"
+                  ><img
+                    src="assets/images/property2.png"
+                    alt="Modern Loft"
+                  /><span
+                    ><strong>Modern Loft</strong
+                    ><small
+                      ><i class="fa-solid fa-location-dot"></i> New York,
+                      USA</small
+                    ><b>$20,000.00</b></span
+                  ></a
+                >
+                <a href="property-details.html"
+                  ><img
+                    src="assets/images/property4.png"
+                    alt="Skyline Garden Villa"
+                  /><span
+                    ><strong>Skyline Garden Villa</strong
+                    ><small
+                      ><i class="fa-solid fa-location-dot"></i> Dubai,
+                      UAE</small
+                    ><b>$15,000.00</b></span
+                  ></a
+                >
+                <a href="property-details.html"
+                  ><img
+                    src="assets/images/property7.png"
+                    alt="Marina Spiral Estate"
+                  /><span
+                    ><strong>Marina Spiral Estate</strong
+                    ><small
+                      ><i class="fa-solid fa-location-dot"></i> Singapore</small
+                    ><b>$18,000.00</b></span
+                  ></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+@@include('../partials/_footer.html')
+@@include('../partials/_template-bottom.html')

@@ -36,7 +36,7 @@
     font-size: 18px;
     font-weight: 500;
     display: block;
-    margin-bottom: 16px;
+
 
     @include lg-screen {
         font-size: 16px;
@@ -54,6 +54,18 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+
+    @include lg-screen {
+        font-size: 40px;
+    }
+
+    @include msm-screen {
+        font-size: 32px;
+    }
+
+    @include xsm-screen {
+        font-size: 24px;
+    }
 
 
 

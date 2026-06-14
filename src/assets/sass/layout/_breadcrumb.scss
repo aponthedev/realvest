@@ -8,6 +8,12 @@
   z-index: 1;
   overflow: hidden;
 
+  @include md-screen {
+    padding-top: 93px;
+    padding-bottom: 86px;
+
+  }
+
   &::after {
     content: '';
     position: absolute;
@@ -44,6 +50,11 @@
   &__title {
     margin-bottom: 10px;
     color: hsl(var(--white));
+    font-size: 30px;
+
+    @include msm-screen {
+      font-size: 24px;
+    }
   }
 
   &__list {

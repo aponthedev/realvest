@@ -7,9 +7,9 @@
 
 
 
-    &__content {
-        max-width: 460px;
-    }
+    // &__content {
+    //     max-width: 560px;
+    // }
 
     &__subtitle {
         display: inline-flex;
@@ -50,14 +50,67 @@
     }
 
     &__desc {
-        max-width: 405px;
-        margin-bottom: 34px;
+        max-width: 520px;
+        margin-bottom: 28px;
         color: hsl(var(--black) / 0.76);
         font-size: 18px;
         line-height: 1.55;
 
         @include sm-screen {
             font-size: 16px;
+        }
+    }
+
+    &__points {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 22px;
+        max-width: 630px;
+        margin-bottom: 34px;
+
+        @include lg-screen {
+
+            grid-template-columns: repeat(1, 1fr);
+
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            &:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        span {
+            display: grid;
+            flex: 0 0 27px;
+            width: 27px;
+            height: 27px;
+            color: hsl(var(--base-two));
+
+            border-radius: 50%;
+            font-size: 16px;
+            place-items: center;
+        }
+
+        p {
+            margin: 0;
+            color: hsl(var(--heading-color));
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        @include sm-screen {
+            grid-template-columns: 1fr;
+            gap: 12px;
+
+            li:last-child {
+                grid-column: auto;
+            }
         }
     }
 
@@ -91,170 +144,75 @@
     &__right {
         position: relative;
         min-height: 560px;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 150px;
-        align-items: center;
-        gap: 0px;
+        max-width: 595px;
         padding-left: 42px;
         text-align: end;
-
-        @include xl-screen {
-            gap: 30px;
-            padding-left: 18px;
-        }
-
-        @include md-screen {
-            min-height: auto;
-            grid-template-columns: minmax(0, 1fr);
-            padding-left: 0;
-        }
-    }
-
-    &__letter {
-        position: absolute;
-        left: 76px;
-        top: 34%;
-        z-index: -1;
-        color: hsl(var(--black) / 0.055);
-        font-size: 271px;
-        font-weight: 900;
-        line-height: 0.7;
-        transform: translateY(-47%);
-        pointer-events: none;
+        margin-left: auto;
 
         @include sm-screen {
             display: none;
         }
+
+
     }
 
-    &__images {
-        position: relative;
-        min-height: 510px;
+}
 
-        @include sm-screen {
-            min-height: auto;
-            display: grid;
-            gap: 18px;
-        }
+.about__counter-list {
+    display: flex;
+    align-items: center;
+
+    img {
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+        border: 2px solid hsl(var(--white));
+        margin-left: -10px;
+
+    }
+}
+
+.about__counter {
+    background-color: hsl(var(--white));
+    position: absolute;
+    left: 55px;
+    top: 0;
+    width: 279px;
+    height: 231px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 20px;
+
+    @include xl-screen {
+        width: 254px;
+        height: 209px;
     }
 
-    &__image {
-        overflow: hidden;
-        border-radius: 8px;
-        background-color: hsl(var(--white));
+    @include lg-screen {
+        width: 208px;
+        height: 177px;
 
-        img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            transition: .55s;
-        }
-
-        &:hover {
-            img {
-                transform: scale(1.05);
-            }
-        }
-
-        &--large {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 65%;
-            height: 510px;
-
-            @include xl-screen {
-                width: 62%;
-            }
-
-            @include sm-screen {
-                position: relative;
-                width: 100%;
-                height: 360px;
-            }
-        }
-
-        &--small {
-            position: absolute;
-            left: -8%;
-            bottom: 0;
-            z-index: 2;
-            width: 220px;
-            height: 294px;
-
-
-
-
-            @include xl-screen {
-                left: 7%;
-            }
-
-            @include sm-screen {
-                position: relative;
-                left: 0;
-                bottom: auto;
-                width: 64%;
-                height: 250px;
-            }
-
-            @include xsm-screen {
-                width: 100%;
-            }
-        }
     }
 
-    &__stats {
-        display: grid;
-        gap: 52px;
-        align-self: center;
-
-        @include md-screen {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        @include sm-screen {
-            grid-template-columns: 1fr;
-            gap: 26px;
-        }
+    @include md-screen {
+        width: 278px !important;
+        height: 231px !important;
+        margin-left: 0 !important;
     }
 
-    &__stat {
-        h3 {
-            display: inline-flex;
-            align-items: baseline;
-            margin-bottom: 14px;
-            color: hsl(var(--black));
-            font-size: 50px;
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: 0;
+    @include sm-screen {
+        display: none;
+    }
+}
 
-            @include sm-screen {
-                font-size: 42px;
-            }
-        }
-
-        &-suffix {
-            display: inline-block;
-        }
-
-        p {
-            max-width: 135px;
-            margin-bottom: 0;
-            color: hsl(var(--black) / 0.84);
-            font-size: 18px;
-            line-height: 1.28;
-
-            @include md-screen {
-                max-width: 200px;
-            }
-
-            @include sm-screen {
-                font-size: 16px;
-            }
-        }
+.about__counter__heading {
+    @include lg-screen {
+        font-size: 20px;
+        margin-bottom: -6px;
     }
 }
 

@@ -92,12 +92,13 @@
 .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
     background-color: hsl(var(--base));
     border-color: hsl(var(--base));
-    color: hsl(var(--white));
+    color: hsl(var(--black));
 }
 
 .select2-container--default .select2-results__option--selected {
     background-color: hsl(var(--base) / 0.1);
     border-color: hsl(var(--base) / 0.1);
+    color: hsl(var(--black)) !important;
 }
 
 .select2-results__option.select2-results__message {

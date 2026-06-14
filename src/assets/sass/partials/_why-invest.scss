@@ -29,6 +29,10 @@
         min-height: 280px;
         display: flex;
         flex-direction: column;
+
+        @include sm-screen {
+            min-height: 230px;
+        }
     }
 
     &__card-inner {
@@ -47,7 +51,7 @@
         }
 
         @include sm-screen {
-            min-height: 290px;
+            min-height: 230px;
         }
     }
 
@@ -90,6 +94,10 @@
         bottom: 50%;
         transform: translate(-50%, 50%);
 
+        @include sm-screen {
+            display: none;
+        }
+
         span {
             width: 200px;
             height: 200px;
@@ -131,9 +139,32 @@
     justify-content: center;
     color: hsl(var(--black));
 
+    @include lg-screen {
+        margin-bottom: 20px;
+    }
+
     svg {
         height: 50px;
         width: 50px;
+    }
+}
+
+.ai-capabilities__card__title {
+    @include lg-screen {
+        font-size: 20px;
+    }
+}
+
+
+.ai-capabilities__logo {
+    @include sm-screen {
+        display: none;
+    }
+}
+
+.ai-capabilities__centerpiece {
+    @include sm-screen {
+        display: none;
     }
 }
 

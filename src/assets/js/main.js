@@ -84,6 +84,14 @@
   $('.promo__video__play').magnificPopup({
     type: 'iframe',
   });
+
+  $('.property-video-popup').magnificPopup({
+    type: 'iframe',
+    mainClass: 'mfp-fade',
+    removalDelay: 160,
+    preloader: false,
+    fixedContentPos: false,
+  });
   // ========================= Magnific Popup Js End ===================
 
 
@@ -145,8 +153,17 @@
   // ========================= Featured Cities Swiper Js End =====================
 
   // ========================= Select2 Js Start =====================
-  if ($('.select2').length) {
-    $('.select2').select2();
+  if ($.fn.select2) {
+    $('.select2').each(function () {
+      const select = $(this);
+
+      if (!select.hasClass('select2-hidden-accessible')) {
+        select.select2({
+          width: '100%',
+          minimumResultsForSearch: 6,
+        });
+      }
+    });
   }
   // ========================= Select2 Js End =====================
 
@@ -178,7 +195,7 @@
 
   if (propertyStickyCards.length > 1) {
     const updatePropertyStickyBlur = () => {
-      if (window.innerWidth < 768) {
+      if (window.innerWidth < 992) {
         propertyStickyCards.forEach(card => card.classList.remove('is-under'));
         return;
       }
@@ -240,36 +257,21 @@
     distance: '60px',
     duration: 1500,
     delay: 100,
-    reset: true,
+    reset: false,
   })
 
-  sr.reveal('.class__name', {
+  sr.reveal('.banner-section__content, .section-heading, .ai-capabilities', {
     delay: 60,
     interval: 100,
-    origin: 'bottom',
+    origin: 'top',
   })
 
-  sr.reveal('.', {
+  sr.reveal('.about__right, .ai-capabilities__card', {
     delay: 80,
     origin: 'bottom',
   })
 
-  sr.reveal('', {
-    delay: 120,
-    interval: 120,
-    origin: 'bottom',
-  })
 
-  sr.reveal('.cta', {
-    delay: 120,
-    origin: 'bottom',
-  })
-
-  sr.reveal('.footer__cta, .footer__contact-card, .footer__brand, .footer__column, .footer__newsletter', {
-    delay: 100,
-    interval: 90,
-    origin: 'bottom',
-  })
   // ========================= Scroll Reveal Js End ===================
 
 
@@ -295,6 +297,83 @@
   });
   // ========================== Label Required Js End =====================
 
+  // ========================= Property Details Gallery Start =====================
+  const propertyMainImage = document.querySelector('#property-main-image');
+  const propertyThumbs = Array.from(document.querySelectorAll('.property-details__thumbs button'));
+  const propertyPrev = document.querySelector('.property-details__arrow--prev');
+  const propertyNext = document.querySelector('.property-details__arrow--next');
+
+  if (propertyMainImage && propertyThumbs.length) {
+    let activePropertyImage = 0;
+    let propertyImageChanging = false;
+
+    const showPropertyImage = (index) => {
+      const nextIndex = (index + propertyThumbs.length) % propertyThumbs.length;
+      if (propertyImageChanging || nextIndex === activePropertyImage) return;
+
+      propertyImageChanging = true;
+      propertyMainImage.classList.add('is-changing');
+
+      window.setTimeout(() => {
+        activePropertyImage = nextIndex;
+        propertyMainImage.src = propertyThumbs[activePropertyImage].dataset.image;
+        propertyThumbs.forEach((thumb, thumbIndex) => {
+          thumb.classList.toggle('is-active', thumbIndex === activePropertyImage);
+        });
+        propertyThumbs[activePropertyImage].scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+          inline: 'center',
+        });
+
+        window.requestAnimationFrame(() => {
+          propertyMainImage.classList.remove('is-changing');
+          window.setTimeout(() => {
+            propertyImageChanging = false;
+          }, 350);
+        });
+      }, 220);
+    };
+
+    propertyThumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', () => showPropertyImage(index));
+    });
+
+    propertyPrev?.addEventListener('click', () => showPropertyImage(activePropertyImage - 1));
+    propertyNext?.addEventListener('click', () => showPropertyImage(activePropertyImage + 1));
+  }
+
+  document.querySelectorAll('[data-copy-target]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const input = document.querySelector(button.dataset.copyTarget);
+      if (!input) return;
+
+      await navigator.clipboard?.writeText(input.value);
+      const label = button.querySelector('span');
+      if (label) label.textContent = 'Copied';
+    });
+  });
+  // ========================= Property Details Gallery End =====================
+
+  // ========================= Property Investor Slider Start =====================
+  const investorSlides = Array.from(document.querySelectorAll('.property-details__investor'));
+  const investorPrev = document.querySelector('.property-details__investor-prev');
+  const investorNext = document.querySelector('.property-details__investor-next');
+
+  if (investorSlides.length) {
+    let activeInvestor = 0;
+
+    const showInvestor = (index) => {
+      activeInvestor = (index + investorSlides.length) % investorSlides.length;
+      investorSlides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('is-active', slideIndex === activeInvestor);
+      });
+    };
+
+    investorPrev?.addEventListener('click', () => showInvestor(activeInvestor - 1));
+    investorNext?.addEventListener('click', () => showInvestor(activeInvestor + 1));
+  }
+  // ========================= Property Investor Slider End =====================
 
   // ========================= Preloader Js Start =====================
   $(window).on("load", function () {

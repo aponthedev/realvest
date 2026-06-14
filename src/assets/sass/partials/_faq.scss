@@ -11,6 +11,11 @@
         display: block;
         object-fit: cover;
         border-radius: inherit;
+
+        @include xl-screen {
+            min-height: 440px;
+
+        }
     }
 }
 
@@ -50,8 +55,8 @@
     width: fit-content;
     min-height: 42px;
     padding: 10px 16px;
-    color: hsl(var(--black));
-    background-color: hsl(var(--white));
+    color: hsl(var(--white));
+    background-color: hsl(var(--black));
     border-radius: 999px;
     font-weight: 700;
     line-height: 1;
@@ -65,13 +70,21 @@
 
     &:hover,
     &:focus-visible {
-        color: hsl(var(--white));
-        background-color: hsl(var(--black));
+        color: hsl(var(--black));
+        background-color: hsl(var(--white));
 
         i {
             transform: rotate(45deg) translateX(3px);
         }
     }
+}
+
+.faq__visual {
+    @include sm-screen {
+        display: none;
+    }
+
+
 }
 
 @media (max-width: 575px) {
